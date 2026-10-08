@@ -1,6 +1,6 @@
 # Super Colmado Mamajuaca
 
-Sistema de gestión de inventario y ventas | Ingeniería de Software I, UAPA.
+Sistema de gestión de inventario y ventas.
 
 **Versión documental: 0.1.0 · Corte: 8 de octubre de 2026.**
 Estado: análisis y diseño documentados; implementación y pruebas pendientes.
@@ -60,7 +60,7 @@ La API es una propuesta de diseño, no un servicio desplegado. Si se elige una a
 | Avance, riesgos y cuatro Issues seleccionados | [docs/seguimiento.md](docs/seguimiento.md) |
 | Cinco avances o ajustes | [CHANGELOG.md](CHANGELOG.md) |
 | Nota técnica de versión | [docs/nota-version-0.1.0.md](docs/nota-version-0.1.0.md) |
-| Documentos originales, semanas III a VII | [docs/evidencias](docs/evidencias) |
+| Evidencias técnicas y figuras UML | [docs/evidencias](docs/evidencias) |
 
 ## Estado actual y seguimiento
 
@@ -80,4 +80,4 @@ Cada cambio debe vincularse a un Issue, describir su impacto, quedar registrado 
 
 Próximo paso técnico: corregir y revisar los modelos y la trazabilidad (#10 y #11), confirmar la arquitectura (#9) y elegir las tecnologías para producir el esquema relacional y su script (#12). Después se implementarán usuarios, productos e inventario, con pruebas documentadas.
 
-**Responsable:** Jesús Moisés Payamps Torres (@Thewifra). Proyecto académico individual.
+**Responsable:** mantenedor del repositorio.
