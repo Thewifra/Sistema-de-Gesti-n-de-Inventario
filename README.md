@@ -2,8 +2,8 @@
 
 Sistema de gestión de inventario y ventas.
 
-**Versión documental: 0.1.0 · Corte: 8 de octubre de 2026.**
-Estado: análisis y diseño documentados; implementación y pruebas pendientes.
+**Versión del componente de inventario: 0.2.0 · Corte: 15 de diciembre de 2026.**
+Estado: análisis y diseño documentados; componente RF-04 ejecutable en Python/SQLite. Los demás módulos siguen pendientes.
 
 ## Objetivo
 
@@ -22,11 +22,11 @@ El registro manual puede provocar diferencias de stock, pérdida de información
 - Ventas: cálculo del total, comprobación de existencias y registro de venta con su detalle.
 - Reportes: inventario y ventas por período.
 
-Estas funciones están especificadas; esta versión todavía no contiene una aplicación ejecutable.
+Las funciones están especificadas; se incorporó el componente de movimientos de inventario. Todavía no existe una aplicación completa.
 
 ## Arquitectura seleccionada
 
-Arquitectura por capas: presentación, lógica de negocio y acceso a datos. La autenticación y los permisos se comprobarán en el backend. La separación de responsabilidades facilita el mantenimiento y las pruebas. El gestor de base de datos y el lenguaje de implementación están pendientes de selección.
+Arquitectura por capas: presentación, lógica de negocio y acceso a datos. La autenticación y los permisos se comprobarán en el backend. La separación de responsabilidades facilita el mantenimiento y las pruebas. El componente RF-04 utiliza Python 3.10+ y SQLite; el despliegue del sistema completo sigue pendiente.
 
 ## Organización frontend / backend
 
@@ -81,3 +81,9 @@ Cada cambio debe vincularse a un Issue, describir su impacto, quedar registrado 
 Próximo paso técnico: corregir y revisar los modelos y la trazabilidad (#10 y #11), confirmar la arquitectura (#9) y elegir las tecnologías para producir el esquema relacional y su script (#12). Después se implementarán usuarios, productos e inventario, con pruebas documentadas.
 
 **Responsable:** mantenedor del repositorio.
+
+## Componente RF-04 y gestión de configuración (Semana VII)
+
+El código de dominio, servicio y persistencia de la Unidad V se recuperó desde su anexo local. La estrategia Salida utiliza la validación de stock de `inventario.py`. Para reproducir las pruebas de esta rama: `python -m unittest discover -s tests -v`. Las pruebas incluyen ventas válidas, rechazos, persistencia, reintentos y reversión en caja.
+
+Flujo: rama `feature/validacion-stock` → commits → pull request #13 → revisión y CI → `main` → versión indicada en `VERSION`. Las futuras mejoras usarán `feature/*` y las correcciones `fix/*`. No se declara protección automática de ramas; el criterio de integración del proyecto individual es comprobar el diff y las pruebas antes de fusionar.
