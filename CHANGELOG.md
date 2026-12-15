@@ -1,5 +1,12 @@
 # Registro de cambios y avances
 
+## 0.2.0 - 2026-12-15
+
+- Recuperación del componente RF-04 de movimientos de inventario de la Unidad V (revisión local `8b3b411`), con dominio, servicio y repositorio SQLite.
+- Integración de la validación de stock en la estrategia Salida, conservando la excepción SaldoInsuficiente y las transacciones existentes.
+- Seis pruebas unitarias y cinco de integración/contrato; GitHub Actions ejecuta las pruebas en push y pull request.
+- Archivo VERSION y publicación automatizada de una etiqueta y release tras validar main. Alcance: componente de inventario, no aplicación completa.
+
 ## 0.1.0 - 2026-10-08
 
 Primera versión documental controlada del sistema Super Colmado Mamajuaca. Los cinco registros describen avances del curso y su consolidación en esta versión; no representan cinco módulos implementados ni cinco commits históricos.

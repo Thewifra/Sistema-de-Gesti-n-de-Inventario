@@ -1,0 +1,35 @@
+name: Publicar versión del inventario
+on:
+  push:
+    branches: [main]
+    paths: ['VERSION']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+  release:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Crear release sin reemplazar etiquetas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(tr -d '\r\n' < VERSION)"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tag="v$version"
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
+            echo "La etiqueta ya existe; no se modificará."
+            exit 0
+          fi
+          gh release create "$tag" --target "$GITHUB_SHA" --title "Versión $version" --notes "Componente de movimientos de inventario: validación de salidas, persistencia SQLite y pruebas automatizadas. No es una aplicación completa."
