@@ -1,5 +1,9 @@
 """Reglas de dominio del inventario (prototipo sin persistencia)."""
 
+class InsufficientStock(ValueError):
+    """La venta supera las existencias."""
+
+
 def stock_after_sale(stock: int, quantity: int) -> int:
     """Calcula las existencias tras una venta válida sin modificar datos."""
     if type(stock) is not int or type(quantity) is not int:
@@ -9,5 +13,5 @@ def stock_after_sale(stock: int, quantity: int) -> int:
     if quantity <= 0:
         raise ValueError("La cantidad de venta debe ser positiva")
     if quantity > stock:
-        raise ValueError("Stock insuficiente")
+        raise InsufficientStock("Stock insuficiente")
     return stock - quantity
