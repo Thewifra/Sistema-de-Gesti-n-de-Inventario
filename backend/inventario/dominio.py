@@ -4,6 +4,8 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import ClassVar
 
+from inventario import InsufficientStock, stock_after_sale
+
 
 class ErrorInventario(ValueError):
     """La solicitud incumple una regla del inventario."""
@@ -57,8 +59,11 @@ class Salida(ReglaMovimiento):
     tipo = "salida"
 
     def calcular(self, saldo: int, cantidad: int) -> int:
-        if cantidad > saldo:
+        try:
+            return stock_after_sale(saldo, cantidad)
+        except InsufficientStock as error:
             raise SaldoInsuficiente(
                 f"Disponible: {saldo}. Cantidad solicitada: {cantidad}."
-            )
-        return saldo - cantidad
+            ) from error
+        except (TypeError, ValueError) as error:
+            raise ErrorInventario(str(error)) from error
