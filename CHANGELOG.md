@@ -1,5 +1,11 @@
 # Registro de cambios y avances
 
+## 0.2.0 - 2026-12-15 (candidata)
+
+- Prototipo Python de validación de stock para ventas, vinculado a los requisitos de inventario y ventas.
+- Seis pruebas unitarias y flujo GitHub Actions para push y pull request.
+- Alcance: regla de dominio aislada, sin interfaz, base de datos ni transacciones concurrentes. No constituye una aplicación completa.
+
 ## 0.1.0 - 2026-10-08
 
 Primera versión documental controlada del sistema Super Colmado Mamajuaca. Los cinco registros describen avances del curso y su consolidación en esta versión; no representan cinco módulos implementados ni cinco commits históricos.
